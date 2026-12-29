@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Bloqueia commits que contenham o nome do upstream (conteúdo ou nome de arquivo).
+# Ativado por: git config core.hooksPath tools/hooks
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+# shellcheck source=../lib/upstream.sh
+source "$root/tools/lib/upstream.sh"
+
+fail=0
+while IFS= read -r -d '' file; do
+  name_allowed "$file" && continue
+  if [[ ${file,,} == *"$UPSTREAM_NAME"* ]]; then
+    echo "✗ nome de arquivo proibido: $file" >&2
+    fail=1
+  fi
+  # Conteúdo como está no índice (o que vai de fato para o commit).
+  if hits=$(git show ":$file" 2>/dev/null | grep -n -i -a -- "$UPSTREAM_NAME"); then
+    echo "✗ $file:" >&2
+    sed 's/^/    /' <<<"$hits" | head -20 >&2
+    fail=1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if (( fail )); then
+  echo >&2
+  echo "Commit bloqueado: o nome do upstream não pode aparecer fora de ${NAME_ALLOWLIST[*]}." >&2
+  echo "Use tools/rebrand.sh ou troque por \"upstream\"." >&2
+  exit 1
+fi

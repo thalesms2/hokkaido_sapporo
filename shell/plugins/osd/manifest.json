@@ -1,0 +1,6 @@
+{
+  "name": "OSD",
+  "description": "indicador na tela ao mudar volume, microfone ou brilho",
+  "entry": "Main.qml",
+  "enabled": true
+}

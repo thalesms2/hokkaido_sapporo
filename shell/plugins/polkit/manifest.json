@@ -1,0 +1,6 @@
+{
+  "name": "Polkit",
+  "description": "pedido de senha de administrador (substitui o polkit-kde-agent; precisa dele parado)",
+  "entry": "Main.qml",
+  "enabled": true
+}

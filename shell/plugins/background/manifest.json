@@ -1,0 +1,6 @@
+{
+  "name": "Fundo",
+  "description": "desenha o wallpaper no modo shell (no modo engine não faz nada)",
+  "entry": "Main.qml",
+  "enabled": true
+}

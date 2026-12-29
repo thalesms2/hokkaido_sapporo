@@ -1,0 +1,9 @@
+module qs.Commons
+singleton Toml 1.0 Toml.qml
+singleton Util 1.0 Util.qml
+singleton Theme 1.0 Theme.qml
+singleton Style 1.0 Style.qml
+singleton Config 1.0 Config.qml
+singleton Paths 1.0 Paths.qml
+singleton IpcRegistry 1.0 IpcRegistry.qml
+ShellIpc 1.0 ShellIpc.qml

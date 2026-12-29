@@ -1,0 +1,16 @@
+# Histórico do clipboard (independe do shell). Instalado como link por tools/install.sh.
+# Ligar no login: systemctl --user enable hokkaido_sapporo-clipboard (fase 6, com aprovação)
+[Unit]
+Description=hokkaido_sapporo — histórico do clipboard
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=%h/.local/share/hokkaido_sapporo/bin/hsapporo clipboard watch
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

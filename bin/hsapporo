@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# hsapporo — CLI do projeto hokkaido_sapporo
+set -euo pipefail
+
+HOKKAIDO_SAPPORO_PATH="${HOKKAIDO_SAPPORO_PATH:-$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)}"
+export HOKKAIDO_SAPPORO_PATH
+
+VERSION="0.1.0"
+
+usage() {
+  cat <<'EOF'
+Uso: hsapporo <comando> [args...]
+
+Comandos:
+  clipboard   histórico do clipboard (watch, list, copy, paste, delete, clear, open, menu)
+  theme       temas (list, current, show, apps, render, set, from-image, from-nvim)
+  capture     captura: text (OCR), record
+  dictation   ditado por voz: start, stop, toggle, status
+  notifications  notificações: menu (walker), list, clear, restore, dnd
+  keybinds    seletor de atalhos do Hyprland no walker (SUPER+?): menu, list
+  notice      avisos rápidos: time, battery
+  reminder    lembretes: <tempo> <mensagem>, list, cancel, clear, new
+  toggle      chaves liga/desliga: nightlight, dnd, stay-awake, bar, gaps, animations…
+  wallpaper   wallpaper (modo engine / shell): current, mode, toggle, list, set, pick
+  shell       shell Quickshell: <alvo> <método> [args], start, stop, restart, status, log
+  version     mostra a versão
+  help        mostra esta ajuda
+
+Veja: hsapporo <comando> help
+EOF
+}
+
+planned() {
+  echo "hsapporo: '$1' ainda não foi implementado (planejado para a $2)." >&2
+  exit 2
+}
+
+cmd="${1:-help}"
+(( $# > 0 )) && shift
+
+case "$cmd" in
+  clipboard) exec python3 -I "$HOKKAIDO_SAPPORO_PATH/lib/clipboard/clipboard.py" "$@" ;;
+  theme) exec bash "$HOKKAIDO_SAPPORO_PATH/lib/theme/theme.sh" "$@" ;;
+  shell) exec python3 -I "$HOKKAIDO_SAPPORO_PATH/lib/shell/client.py" "$@" ;;
+  wallpaper) exec python3 -I "$HOKKAIDO_SAPPORO_PATH/lib/wallpaper/wallpaper.py" "$@" ;;
+  toggle) exec bash "$HOKKAIDO_SAPPORO_PATH/lib/toggle/toggle.sh" "$@" ;;
+  toggle-enabled) exec bash "$HOKKAIDO_SAPPORO_PATH/lib/toggle/toggle.sh" --enabled "$@" ;;
+  reminder) exec python3 -I "$HOKKAIDO_SAPPORO_PATH/lib/reminder/reminder.py" "$@" ;;
+  notifications | notification) exec python3 -I "$HOKKAIDO_SAPPORO_PATH/lib/notifications/notifications.py" "$@" ;;
+  keybinds) exec python3 -I "$HOKKAIDO_SAPPORO_PATH/lib/keybinds/keybinds.py" "$@" ;;
+  notice) exec bash "$HOKKAIDO_SAPPORO_PATH/lib/notice/notice.sh" "$@" ;;
+  capture) exec bash "$HOKKAIDO_SAPPORO_PATH/lib/capture/capture.sh" "$@" ;;
+  dictation) exec bash "$HOKKAIDO_SAPPORO_PATH/lib/dictation/dictation.sh" "$@" ;;
+  version | --version | -V) echo "hsapporo $VERSION" ;;
+  help | -h | --help) usage ;;
+  *) echo "hsapporo: comando desconhecido: $cmd" >&2; usage >&2; exit 1 ;;
+esac

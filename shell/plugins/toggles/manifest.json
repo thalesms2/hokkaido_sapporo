@@ -1,0 +1,1 @@
+{ "name": "Menu de toggles", "description": "liga/desliga rápido (SUPER+CTRL+O)", "entry": "Main.qml", "enabled": true }

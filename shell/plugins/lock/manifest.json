@@ -1,0 +1,6 @@
+{
+  "name": "Lock",
+  "description": "tela de bloqueio (ext-session-lock) com senha via PAM",
+  "entry": "Main.qml",
+  "enabled": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Seletor de wallpaper",
+  "description": "grade com os wallpapers do modo atual (engine: workshop; shell: pasta de imagens)",
+  "entry": "Main.qml",
+  "enabled": true
+}

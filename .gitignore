@@ -1,0 +1,8 @@
+# Plano local — fora do repositório (cita o upstream pelo nome)
+PLANO.md
+
+__pycache__/
+*.pyc
+
+# gerado pela troca de tema
+shell/theme.toml

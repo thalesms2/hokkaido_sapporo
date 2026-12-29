@@ -1,0 +1,6 @@
+{
+  "name": "Barra",
+  "description": "barra no topo de cada monitor, com painéis de áudio, rede, relógio, energia e monitores",
+  "entry": "Main.qml",
+  "enabled": true
+}

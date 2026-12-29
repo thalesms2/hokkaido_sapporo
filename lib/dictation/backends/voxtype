@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Backend de ditado: Voxtype (Whisper local). Contrato: start|stop|toggle|status.
+# O daemon do voxtype precisa estar rodando (serviço do usuário `voxtype`); o texto é
+# digitado no campo focado pelo próprio voxtype.
+set -euo pipefail
+command -v voxtype >/dev/null || { notify-send -a Ditado -u critical "Ditado" "voxtype não instalado (yay -S voxtype-cuda)"; exit 1; }
+# serviço desligado (toggle "dictation", para liberar a VRAM): avisa em vez de falhar calado
+if [[ ${1:-toggle} != status ]] && ! systemctl --user is-active -q voxtype.service && ! pgrep -x voxtype >/dev/null; then
+  notify-send -a Ditado -i audio-input-microphone "Ditado desligado" "Ligue com: hsapporo toggle dictation (ou no menu de toggles)"
+  exit 1
+fi
+case "${1:-toggle}" in
+  start | stop | toggle) exec voxtype record "$1" ;;
+  status) exec voxtype status ;;
+  *) echo "uso: $0 start|stop|toggle|status" >&2; exit 2 ;;
+esac

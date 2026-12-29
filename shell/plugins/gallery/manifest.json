@@ -1,0 +1,6 @@
+{
+  "name": "Galeria",
+  "description": "vitrine dos componentes Ui com as cores do tema (desenvolvimento)",
+  "entry": "Main.qml",
+  "enabled": false
+}

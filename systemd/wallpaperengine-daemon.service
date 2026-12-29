@@ -1,0 +1,18 @@
+# Wallpaper Engine (linux-wallpaperengine) em todos os monitores — daemon de ~/gh/hokkaido_kushiro.
+# Instalado como link por tools/install.sh; habilitado na fase 6.
+[Unit]
+Description=wallpaperengine-daemon (linux-wallpaperengine por monitor)
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/wallpaperengine-daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

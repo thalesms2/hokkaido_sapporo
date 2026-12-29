@@ -1,0 +1,6 @@
+{
+  "name": "Notificações",
+  "description": "servidor de notificações + avisos na tela (substitui o swaync; precisa dele parado)",
+  "entry": "Main.qml",
+  "enabled": true
+}

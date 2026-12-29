@@ -1,0 +1,6 @@
+{
+  "name": "Clipboard",
+  "description": "seletor do histórico do clipboard (SUPER+CTRL+V)",
+  "entry": "Main.qml",
+  "enabled": true
+}

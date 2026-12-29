@@ -1,0 +1,20 @@
+# Shell hokkaido_sapporo (Quickshell). Instalado como link por tools/install.sh.
+# Ligar no login: systemctl --user enable hokkaido_sapporo-shell (fase 6, com aprovação)
+[Unit]
+Description=hokkaido_sapporo shell (Quickshell)
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=exec
+Environment=HOKKAIDO_SAPPORO_PATH=%h/.local/share/hokkaido_sapporo
+ExecStart=/usr/bin/qs -c hokkaido_sapporo
+Restart=on-failure
+RestartSec=2
+# não reiniciar em loop se a config estiver quebrada
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Install]
+WantedBy=graphical-session.target
